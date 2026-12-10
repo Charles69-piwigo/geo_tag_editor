@@ -21,6 +21,10 @@ switch ($page['tab']) {
         include(GEOTAG_PATH . 'include/manage_places.php');
         break;
 
+    case 'basemaps':
+        include(GEOTAG_PATH . 'include/basemaps.php');
+        break;
+
     default:
         include(GEOTAG_PATH . 'include/help.php');
         break;

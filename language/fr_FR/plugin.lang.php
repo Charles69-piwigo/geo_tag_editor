@@ -211,4 +211,28 @@ $lang['Outre les JPEG, le plugin permet de géolocaliser les fichiers PNG, GIF, 
 $lang['Ces formats ne permettent pas l\'écriture dans les métadonnées du fichier : les coordonnées GPS et la description sont enregistrées uniquement dans la base de données de Piwigo. Le plugin piwigo-openstreetmap n\'est pas nécessaire pour cet enregistrement, mais un plugin de cartographie est utile pour afficher les résultats.'] = 'Ces formats ne permettent pas l\'écriture dans les métadonnées du fichier : les coordonnées GPS et la description sont enregistrées uniquement dans la base de données de Piwigo. Le plugin piwigo-openstreetmap n\'est pas nécessaire pour cet enregistrement, mais un plugin de cartographie est utile pour afficher les résultats.';
 $lang['Pour les PDF et les vidéos, l\'éditeur affiche la miniature (image représentative) du fichier. Sans image représentative, la zone d\'aperçu reste vide.'] = 'Pour les PDF et les vidéos, l\'éditeur affiche la miniature (image représentative) du fichier. Sans image représentative, la zone d\'aperçu reste vide.';
 
+// ==================== FONDS DE CARTE (v2.4) ====================
+$lang['Fonds de carte'] = 'Fonds de carte';
+$lang['Fonds de carte proposés dans l\'éditeur'] = 'Fonds de carte proposés dans l\'éditeur';
+$lang['Cochez les fonds proposés dans l\'éditeur de géolocalisation et dans l\'onglet "Lieux personnels", puis choisissez le fond affiché par défaut. Si plusieurs fonds sont proposés, un sélecteur apparaît en haut à droite de la carte ; le dernier fond choisi par chaque utilisateur est mémorisé dans son navigateur.'] = 'Cochez les fonds proposés dans l\'éditeur de géolocalisation et dans l\'onglet "Lieux personnels", puis choisissez le fond affiché par défaut. Si plusieurs fonds sont proposés, un sélecteur apparaît en haut à droite de la carte ; le dernier fond choisi par chaque utilisateur est mémorisé dans son navigateur.';
+$lang['Proposé'] = 'Proposé';
+$lang['Par défaut'] = 'Par défaut';
+$lang['Fond de carte'] = 'Fond de carte';
+$lang['Les fonds vectoriels nécessitent WebGL dans le navigateur ; à défaut, ils sont remplacés par la carte OpenStreetMap standard.'] = 'Les fonds vectoriels nécessitent WebGL dans le navigateur ; à défaut, ils sont remplacés par la carte OpenStreetMap standard.';
+$lang['Enregistrer'] = 'Enregistrer';
+$lang['Sélectionnez au moins un fond de carte.'] = 'Sélectionnez au moins un fond de carte.';
+$lang['Le fond par défaut a été ajouté aux fonds proposés.'] = 'Le fond par défaut a été ajouté aux fonds proposés.';
+$lang['Vectoriel, noms en caractères latins + locaux'] = 'Vectoriel, noms en caractères latins + locaux';
+$lang['Vectoriel, couleurs vives'] = 'Vectoriel, couleurs vives';
+$lang['Vectoriel, gris clair épuré'] = 'Vectoriel, gris clair épuré';
+$lang['Carte OpenStreetMap standard'] = 'Carte OpenStreetMap standard';
+$lang['Style OSM France, noms en français si disponibles'] = 'Style OSM France, noms en français si disponibles';
+$lang['Carte claire et lisible'] = 'Carte claire et lisible';
+$lang['Topographique (relief, courbes de niveau), zoom max 17'] = 'Topographique (relief, courbes de niveau), zoom max 17';
+$lang['Satellite (Esri)'] = 'Satellite (Esri)';
+$lang['Imagerie satellite / aérienne'] = 'Imagerie satellite / aérienne';
+$lang['Satellite + noms (Esri)'] = 'Satellite + noms (Esri)';
+$lang['Imagerie satellite avec frontières et noms de lieux'] = 'Imagerie satellite avec frontières et noms de lieux';
+$lang['L\'onglet "Fonds de carte" permet de choisir les fonds proposés (OpenFreeMap, OpenStreetMap, CARTO, OpenTopoMap, satellite Esri) et celui affiché par défaut.'] = 'L\'onglet "Fonds de carte" permet de choisir les fonds proposés (OpenFreeMap, OpenStreetMap, CARTO, OpenTopoMap, satellite Esri) et celui affiché par défaut.';
+
 ?>

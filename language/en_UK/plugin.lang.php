@@ -212,4 +212,28 @@ $lang['Outre les JPEG, le plugin permet de géolocaliser les fichiers PNG, GIF, 
 $lang['Ces formats ne permettent pas l\'écriture dans les métadonnées du fichier : les coordonnées GPS et la description sont enregistrées uniquement dans la base de données de Piwigo. Le plugin piwigo-openstreetmap n\'est pas nécessaire pour cet enregistrement, mais un plugin de cartographie est utile pour afficher les résultats.'] = 'These formats do not allow writing into the file metadata: GPS coordinates and description are saved only in the Piwigo database. The piwigo-openstreetmap plugin is not required for this, but a mapping plugin is useful to display the results.';
 $lang['Pour les PDF et les vidéos, l\'éditeur affiche la miniature (image représentative) du fichier. Sans image représentative, la zone d\'aperçu reste vide.'] = 'For PDFs and videos, the editor shows the file\'s thumbnail (representative image). Without a representative image, the preview area stays empty.';
 
+// ==================== FONDS DE CARTE (v2.4) ====================
+$lang['Fonds de carte'] = 'Basemaps';
+$lang['Fonds de carte proposés dans l\'éditeur'] = 'Basemaps offered in the editor';
+$lang['Cochez les fonds proposés dans l\'éditeur de géolocalisation et dans l\'onglet "Lieux personnels", puis choisissez le fond affiché par défaut. Si plusieurs fonds sont proposés, un sélecteur apparaît en haut à droite de la carte ; le dernier fond choisi par chaque utilisateur est mémorisé dans son navigateur.'] = 'Tick the basemaps offered in the geolocation editor and in the "Personal Places" tab, then choose the one displayed by default. If several basemaps are offered, a selector appears at the top right of the map; the last basemap chosen by each user is remembered in their browser.';
+$lang['Proposé'] = 'Offered';
+$lang['Par défaut'] = 'Default';
+$lang['Fond de carte'] = 'Basemap';
+$lang['Les fonds vectoriels nécessitent WebGL dans le navigateur ; à défaut, ils sont remplacés par la carte OpenStreetMap standard.'] = 'Vector basemaps require WebGL in the browser; otherwise they are replaced by the standard OpenStreetMap map.';
+$lang['Enregistrer'] = 'Save';
+$lang['Sélectionnez au moins un fond de carte.'] = 'Select at least one basemap.';
+$lang['Le fond par défaut a été ajouté aux fonds proposés.'] = 'The default basemap has been added to the offered basemaps.';
+$lang['Vectoriel, noms en caractères latins + locaux'] = 'Vector, names in Latin + local script';
+$lang['Vectoriel, couleurs vives'] = 'Vector, bright colours';
+$lang['Vectoriel, gris clair épuré'] = 'Vector, clean light grey';
+$lang['Carte OpenStreetMap standard'] = 'Standard OpenStreetMap map';
+$lang['Style OSM France, noms en français si disponibles'] = 'OSM France style, French names where available';
+$lang['Carte claire et lisible'] = 'Light, easy-to-read map';
+$lang['Topographique (relief, courbes de niveau), zoom max 17'] = 'Topographic (relief, contour lines), max zoom 17';
+$lang['Satellite (Esri)'] = 'Satellite (Esri)';
+$lang['Imagerie satellite / aérienne'] = 'Satellite / aerial imagery';
+$lang['Satellite + noms (Esri)'] = 'Satellite + labels (Esri)';
+$lang['Imagerie satellite avec frontières et noms de lieux'] = 'Satellite imagery with borders and place names';
+$lang['L\'onglet "Fonds de carte" permet de choisir les fonds proposés (OpenFreeMap, OpenStreetMap, CARTO, OpenTopoMap, satellite Esri) et celui affiché par défaut.'] = 'The "Basemaps" tab lets you choose the basemaps offered (OpenFreeMap, OpenStreetMap, CARTO, OpenTopoMap, Esri satellite) and the one displayed by default.';
+
 ?>

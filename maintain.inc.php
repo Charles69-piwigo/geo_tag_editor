@@ -27,6 +27,9 @@ function plugin_uninstall()
     include_once(GEOTAG_MAINTAIN_PATH . 'lib/geotag_places_manager.php');
     $places_manager = new GeoTagEditorPlaces();
     $places_manager->uninstall();
+
+    // Configuration des fonds de carte
+    pwg_query("DELETE FROM " . CONFIG_TABLE . " WHERE param = 'geo_tag_editor_basemaps'");
 }
 
 // Désactivation du plugin

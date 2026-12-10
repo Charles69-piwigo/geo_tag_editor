@@ -95,8 +95,9 @@
   <p>{'La carte utilise :'|@translate}</p>
   <ul>
     <li><strong>Leaflet.js</strong> {'pour l\'interface de carte interactive'|@translate}</li>
-    <li><strong>OpenStreetMap</strong> {'comme fond de carte'|@translate}</li>
+    <li><strong>OpenFreeMap / OpenStreetMap</strong> {'comme fond de carte'|@translate}</li>
     <li><strong>Nominatim</strong> {'pour la recherche de lieux'|@translate}</li>
   </ul>
+  <p>{'L\'onglet "Fonds de carte" permet de choisir les fonds proposés (OpenFreeMap, OpenStreetMap, CARTO, OpenTopoMap, satellite Esri) et celui affiché par défaut.'|@translate}</p>
 
 </div>

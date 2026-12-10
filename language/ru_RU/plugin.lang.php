@@ -212,4 +212,28 @@ $lang['Outre les JPEG, le plugin permet de géolocaliser les fichiers PNG, GIF, 
 $lang['Ces formats ne permettent pas l\'écriture dans les métadonnées du fichier : les coordonnées GPS et la description sont enregistrées uniquement dans la base de données de Piwigo. Le plugin piwigo-openstreetmap n\'est pas nécessaire pour cet enregistrement, mais un plugin de cartographie est utile pour afficher les résultats.'] = 'Эти форматы не позволяют записывать данные в метаданные файла: GPS-координаты и описание сохраняются только в базе данных Piwigo. Плагин piwigo-openstreetmap для этого не требуется, но плагин карт полезен для отображения результатов.';
 $lang['Pour les PDF et les vidéos, l\'éditeur affiche la miniature (image représentative) du fichier. Sans image représentative, la zone d\'aperçu reste vide.'] = 'Для PDF и видео редактор показывает миниатюру (репрезентативное изображение) файла. Без репрезентативного изображения область предпросмотра остаётся пустой.';
 
+// ==================== FONDS DE CARTE (v2.4) ====================
+$lang['Fonds de carte'] = 'Подложки карты';
+$lang['Fonds de carte proposés dans l\'éditeur'] = 'Подложки, доступные в редакторе';
+$lang['Cochez les fonds proposés dans l\'éditeur de géolocalisation et dans l\'onglet "Lieux personnels", puis choisissez le fond affiché par défaut. Si plusieurs fonds sont proposés, un sélecteur apparaît en haut à droite de la carte ; le dernier fond choisi par chaque utilisateur est mémorisé dans son navigateur.'] = 'Отметьте подложки, доступные в редакторе геолокации и во вкладке «Личные места», затем выберите подложку по умолчанию. Если доступно несколько подложек, в правом верхнем углу карты появляется переключатель; последняя выбранная подложка запоминается в браузере каждого пользователя.';
+$lang['Proposé'] = 'Доступна';
+$lang['Par défaut'] = 'По умолчанию';
+$lang['Fond de carte'] = 'Подложка';
+$lang['Les fonds vectoriels nécessitent WebGL dans le navigateur ; à défaut, ils sont remplacés par la carte OpenStreetMap standard.'] = 'Векторным подложкам нужен WebGL в браузере; без него они заменяются стандартной картой OpenStreetMap.';
+$lang['Enregistrer'] = 'Сохранить';
+$lang['Sélectionnez au moins un fond de carte.'] = 'Выберите хотя бы одну подложку.';
+$lang['Le fond par défaut a été ajouté aux fonds proposés.'] = 'Подложка по умолчанию добавлена в число доступных.';
+$lang['Vectoriel, noms en caractères latins + locaux'] = 'Векторная, названия латиницей + на местном языке';
+$lang['Vectoriel, couleurs vives'] = 'Векторная, яркие цвета';
+$lang['Vectoriel, gris clair épuré'] = 'Векторная, светло-серая';
+$lang['Carte OpenStreetMap standard'] = 'Стандартная карта OpenStreetMap';
+$lang['Style OSM France, noms en français si disponibles'] = 'Стиль OSM France, названия на французском, если есть';
+$lang['Carte claire et lisible'] = 'Светлая, удобочитаемая карта';
+$lang['Topographique (relief, courbes de niveau), zoom max 17'] = 'Топографическая (рельеф, горизонтали), макс. масштаб 17';
+$lang['Satellite (Esri)'] = 'Спутник (Esri)';
+$lang['Imagerie satellite / aérienne'] = 'Спутниковые / аэроснимки';
+$lang['Satellite + noms (Esri)'] = 'Спутник + названия (Esri)';
+$lang['Imagerie satellite avec frontières et noms de lieux'] = 'Спутниковые снимки с границами и названиями мест';
+$lang['L\'onglet "Fonds de carte" permet de choisir les fonds proposés (OpenFreeMap, OpenStreetMap, CARTO, OpenTopoMap, satellite Esri) et celui affiché par défaut.'] = 'Вкладка «Подложки карты» позволяет выбрать доступные подложки (OpenFreeMap, OpenStreetMap, CARTO, OpenTopoMap, спутник Esri) и подложку по умолчанию.';
+
 ?>

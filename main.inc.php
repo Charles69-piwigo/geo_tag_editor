@@ -10,6 +10,13 @@ Has Settings: webmaster
 
 //============= VERSIONS ============================================
 /*
+version 2.4 - 10/12/2026
+    ajouté : onglet admin "Fonds de carte" pour choisir les fonds proposés (OpenFreeMap Liberty /
+    Bright / Positron, OpenStreetMap, OpenStreetMap France, CARTO Voyager, OpenTopoMap, satellite
+    Esri avec ou sans noms) et le fond par défaut ; sélecteur de fond sur la carte de l'éditeur et
+    de l'admin Lieux personnels quand plusieurs fonds sont proposés, dernier choix mémorisé dans
+    le navigateur ; MapLibre GL n'est plus chargé si aucun fond vectoriel n'est proposé
+
 version 2.3 - 02/11/2026
     ajouté : géotagage des fichiers PDF et vidéos mp4/mov/webm (comme PNG/GIF : enregistrement en
     base de données), aperçu de la miniature (représentant) dans l'éditeur
@@ -167,6 +174,7 @@ require_once(GEOTAG_PATH . 'lib/gps_metadata_reader.php');
 require_once(GEOTAG_PATH . 'lib/gps_metadata_writer.php');
 require_once(GEOTAG_PATH . 'lib/geotag_file_resolver.php');
 require_once(GEOTAG_PATH . 'lib/rights_manager.php');
+require_once(GEOTAG_PATH . 'lib/geotag_basemaps.php');
 require_once(GEOTAG_PATH . 'img/icon_svg.php');
 
 
@@ -290,9 +298,7 @@ function geo_tag_load_css()
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
         crossorigin="" />
-  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
-        integrity="sha256-V2sIX92Uh6ZaGSFTKMHghsB85b9toJtmazgG09AI2uk="
-        crossorigin="" />
+  ' . geotag_basemaps_vector_css() . '
   ');
 }
 
@@ -344,12 +350,7 @@ function geo_tag_load_scripts()
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
           crossorigin=""></script>
-  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"
-          integrity="sha256-vpYzxNhw4m+zfxz+XFp3GBZnEUAD6hYgeseFDY2ordE="
-          crossorigin=""></script>
-  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"
-          integrity="sha256-WezY0rMnedJPG9Jrh8iJDyfkpueFjZk70X5Nh45tJnc="
-          crossorigin=""></script>
+  ' . geotag_basemaps_vector_scripts() . '
   <script>
     // Isoler Leaflet 1.9.4 pour éviter les conflits
     (function() {
@@ -374,6 +375,7 @@ function geo_tag_load_scripts()
   </script>
   ' . $trumbowyg_shared_scripts . '
   ' . $trumbowyg_lang_script . '
+  ' . geotag_basemaps_js_config() . '
   <script src="' . GEOTAG_PATH . 'js/geotag_basemap.js"></script>
   <script src="' . GEOTAG_PATH . 'template/geo_tag.js"></script>
   ');

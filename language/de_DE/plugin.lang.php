@@ -211,4 +211,28 @@ $lang['Outre les JPEG, le plugin permet de géolocaliser les fichiers PNG, GIF, 
 $lang['Ces formats ne permettent pas l\'écriture dans les métadonnées du fichier : les coordonnées GPS et la description sont enregistrées uniquement dans la base de données de Piwigo. Le plugin piwigo-openstreetmap n\'est pas nécessaire pour cet enregistrement, mais un plugin de cartographie est utile pour afficher les résultats.'] = 'Diese Formate erlauben kein Schreiben in die Dateimetadaten: GPS-Koordinaten und Beschreibung werden nur in der Piwigo-Datenbank gespeichert. Das Plugin piwigo-openstreetmap ist dafür nicht erforderlich, ein Karten-Plugin ist jedoch nützlich, um die Ergebnisse anzuzeigen.';
 $lang['Pour les PDF et les vidéos, l\'éditeur affiche la miniature (image représentative) du fichier. Sans image représentative, la zone d\'aperçu reste vide.'] = 'Bei PDFs und Videos zeigt der Editor die Miniatur (Repräsentationsbild) der Datei an. Ohne Repräsentationsbild bleibt der Vorschaubereich leer.';
 
+// ==================== FONDS DE CARTE (v2.4) ====================
+$lang['Fonds de carte'] = 'Kartenhintergründe';
+$lang['Fonds de carte proposés dans l\'éditeur'] = 'Im Editor angebotene Kartenhintergründe';
+$lang['Cochez les fonds proposés dans l\'éditeur de géolocalisation et dans l\'onglet "Lieux personnels", puis choisissez le fond affiché par défaut. Si plusieurs fonds sont proposés, un sélecteur apparaît en haut à droite de la carte ; le dernier fond choisi par chaque utilisateur est mémorisé dans son navigateur.'] = 'Wählen Sie die Kartenhintergründe aus, die im Geolokalisierungs-Editor und im Tab „Persönliche Orte" angeboten werden, und legen Sie den Standard-Hintergrund fest. Werden mehrere Hintergründe angeboten, erscheint oben rechts auf der Karte eine Auswahl; der zuletzt gewählte Hintergrund wird im Browser jedes Benutzers gespeichert.';
+$lang['Proposé'] = 'Angeboten';
+$lang['Par défaut'] = 'Standard';
+$lang['Fond de carte'] = 'Kartenhintergrund';
+$lang['Les fonds vectoriels nécessitent WebGL dans le navigateur ; à défaut, ils sont remplacés par la carte OpenStreetMap standard.'] = 'Vektor-Hintergründe benötigen WebGL im Browser; andernfalls werden sie durch die Standard-OpenStreetMap-Karte ersetzt.';
+$lang['Enregistrer'] = 'Speichern';
+$lang['Sélectionnez au moins un fond de carte.'] = 'Wählen Sie mindestens einen Kartenhintergrund aus.';
+$lang['Le fond par défaut a été ajouté aux fonds proposés.'] = 'Der Standard-Hintergrund wurde zu den angebotenen Hintergründen hinzugefügt.';
+$lang['Vectoriel, noms en caractères latins + locaux'] = 'Vektor, Namen in lateinischer + lokaler Schrift';
+$lang['Vectoriel, couleurs vives'] = 'Vektor, kräftige Farben';
+$lang['Vectoriel, gris clair épuré'] = 'Vektor, schlichtes Hellgrau';
+$lang['Carte OpenStreetMap standard'] = 'Standard-OpenStreetMap-Karte';
+$lang['Style OSM France, noms en français si disponibles'] = 'OSM-France-Stil, französische Namen sofern vorhanden';
+$lang['Carte claire et lisible'] = 'Helle, gut lesbare Karte';
+$lang['Topographique (relief, courbes de niveau), zoom max 17'] = 'Topografisch (Relief, Höhenlinien), max. Zoom 17';
+$lang['Satellite (Esri)'] = 'Satellit (Esri)';
+$lang['Imagerie satellite / aérienne'] = 'Satelliten-/Luftbilder';
+$lang['Satellite + noms (Esri)'] = 'Satellit + Namen (Esri)';
+$lang['Imagerie satellite avec frontières et noms de lieux'] = 'Satellitenbilder mit Grenzen und Ortsnamen';
+$lang['L\'onglet "Fonds de carte" permet de choisir les fonds proposés (OpenFreeMap, OpenStreetMap, CARTO, OpenTopoMap, satellite Esri) et celui affiché par défaut.'] = 'Im Tab „Kartenhintergründe" können Sie die angebotenen Hintergründe (OpenFreeMap, OpenStreetMap, CARTO, OpenTopoMap, Esri-Satellit) und den Standard-Hintergrund wählen.';
+
 ?>

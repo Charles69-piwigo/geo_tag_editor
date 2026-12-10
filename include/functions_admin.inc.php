@@ -9,6 +9,7 @@ function geotageditor_admin_tabsheet($selected = 'help')
   $tabsheet->add('help', l10n('Aide'), GEOTAG_ADMIN . '&tab=help');
   $tabsheet->add('manage_rights', l10n('Gestion des droits'), GEOTAG_ADMIN . '&tab=manage_rights');
   $tabsheet->add('places', l10n('Lieux personnels'), GEOTAG_ADMIN . '&tab=places');
+  $tabsheet->add('basemaps', l10n('Fonds de carte'), GEOTAG_ADMIN . '&tab=basemaps');
   
   $tabsheet->select($selected);
   $tabsheet->assign();
