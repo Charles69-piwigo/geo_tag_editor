@@ -533,6 +533,9 @@ function initMap() {
   
   // Créer la carte
   map = L.map('geotag-map').setView([centerLat, centerLon], centerZoom);
+
+  // set crosshair cursor
+  map.getContainer().style.cursor = 'crosshair';  
   
   // Fond de carte (noms en caractères latins + locaux, repli OSM raster)
   window.GeoTagBasemap.add(L, map);
