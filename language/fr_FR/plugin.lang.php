@@ -90,7 +90,7 @@ $lang['Mode: Tous les albums'] = 'Mode: Tous les albums';
 $lang['Les configurations utilisateurs sont conservées et seront réappliquées si vous revenez en mode sélectif.'] = 'Les configurations utilisateurs sont conservées et seront réappliquées si vous revenez en mode sélectif.';
 $lang['Erreur lors de la sauvegarde'] = 'Erreur lors de la sauvegarde';
 
-// Lieux personnels
+// ====================  Lieux personnels ==================== 
 $lang['Gestion des lieux personnels'] = 'Gestion des lieux personnels';
 $lang['Activation'] = 'Activation';
 $lang['Activer la liste des lieux personnels'] = 'Activer la liste des lieux personnels';
@@ -111,10 +111,10 @@ $lang['Carte de localisation'] = 'Carte de localisation';
 $lang['Cliquez sur un lieu de la liste pour le visualiser, ou cliquez sur la carte pour définir les coordonnées.'] = 'Cliquez sur un lieu de la liste pour le visualiser, ou cliquez sur la carte pour définir les coordonnées.';
 $lang['Lieux personnels'] = 'Lieux personnels';
 
-$lang['Lieux personnels'] = 'Lieux personnels';
+// $lang['Lieux personnels'] = 'Lieux personnels';  // duplicate!
 $lang['Rechercher un lieu...'] = 'Rechercher un lieu...';
 $lang['Appliquer'] = 'Appliquer';
-$lang['Ajouter'] = 'Ajouter';
+// $lang['Ajouter'] = 'Ajouter';  // duplicate!
 $lang['Nom du lieu :'] = 'Nom du lieu :';
 $lang['Lieu'] = 'Lieu';
 $lang['ajouté avec succès'] = 'ajouté avec succès';
@@ -124,7 +124,7 @@ $lang['Coordonnées trouvées en base de données mais pas dans la photo.'] = 'C
 $lang['Cliquez sur Enregistrer pour les écrire dans les métadonnées EXIF.'] = 'Cliquez sur Enregistrer pour les écrire dans les métadonnées EXIF.';
 $lang['Format non-JPEG : les coordonnées seront enregistrées uniquement en base de données.'] = 'Format non-JPEG : les coordonnées seront enregistrées uniquement en base de données.';
 
-// Éditeur de géolocalisation - Messages
+// ====================  Éditeur de géolocalisation - Messages ==================== 
 $lang['Saisir/Coller coordonnées'] = 'Saisir/Coller coordonnées';
 $lang['Copier coordonnées'] = 'Copier coordonnées';
 $lang['Google Lens'] = 'Google Lens';
@@ -159,6 +159,7 @@ $lang['Ne pas enregistrer dans les métadonnées'] = 'Ne pas enregistrer dans le
 // ==================== PAGE D'AIDE ====================
 $lang['Présentation'] = 'Présentation';
 $lang['Le plugin geo_tag_editor permet d\'éditer les métadonnées de géolocalisation GPS des photos directement depuis Piwigo.'] = 'Le plugin geo_tag_editor permet d\'éditer les métadonnées de géolocalisation GPS des photos directement depuis Piwigo.';
+//
 $lang['Fonctionnalités'] = 'Fonctionnalités';
 $lang['Avec ce plugin vous pouvez :'] = 'Avec ce plugin vous pouvez :';
 $lang['Visualiser la photo avec sa position GPS actuelle'] = 'Visualiser la photo avec sa position GPS actuelle';
@@ -170,20 +171,25 @@ $lang['Copier une position d\'une photo et la coller sur une autre'] = 'Copier u
 $lang['Modifier, supprimer ou enregistrer les coordonnées GPS'] = 'Modifier, supprimer ou enregistrer les coordonnées GPS';
 $lang['Rédiger une description enrichie de la photo'] = 'Rédiger une description enrichie de la photo';
 $lang['Identifier une localisation à l\'aide de Google Lens'] = 'Identifier une localisation à l\'aide de Google Lens';
+//
 $lang['Deux méthodes sont proposées pour identifier un lieu à partir de la photo :'] = 'Deux méthodes sont proposées pour identifier un lieu à partir de la photo :';
 $lang['Clic droit sur l\'image → "Rechercher une image avec Google Lens" (fonctionne directement si l\'image est accessible depuis le navigateur)'] = 'Clic droit sur l\'image → "Rechercher une image avec Google Lens" (fonctionne directement si l\'image est accessible depuis le navigateur)';
 $lang['Ou téléchargement de l\'image, puis dépôt manuel de celle-ci dans Google Lens'] = 'Ou téléchargement de l\'image, puis dépôt manuel de celle-ci dans Google Lens';
+//
 $lang['Seuls les webmasters, les administrateurs et les utilisateurs appartenant au groupe GeoTag peuvent utiliser le plugin. Les webmasters et administrateurs ont toujours un accès total.'] = 'Seuls les webmasters, les administrateurs et les utilisateurs appartenant au groupe GeoTag peuvent utiliser le plugin. Les webmasters et administrateurs ont toujours un accès total.';
 $lang['Pour les membres du groupe GeoTag, l\'onglet "Gestion des droits" propose deux modes :'] = 'Pour les membres du groupe GeoTag, l\'onglet "Gestion des droits" propose deux modes :';
 $lang[': les utilisateurs du groupe peuvent géolocaliser toutes les photos qu\'ils peuvent voir'] = ': les utilisateurs du groupe peuvent géolocaliser toutes les photos qu\'ils peuvent voir';
 $lang[': les albums autorisés sont configurés individuellement pour chaque utilisateur (jusqu\'à 5 albums, sous-albums inclus)'] = ': les albums autorisés sont configurés individuellement pour chaque utilisateur (jusqu\'à 5 albums, sous-albums inclus)';
+//
 $lang['L\'onglet "Lieux personnels" permet, une fois l\'option activée, d\'établir une liste de lieux géolocalisés prêts à l\'emploi, disponible ensuite dans l\'éditeur de géo tag pour géolocaliser rapidement une photo.'] = 'L\'onglet "Lieux personnels" permet, une fois l\'option activée, d\'établir une liste de lieux géolocalisés prêts à l\'emploi, disponible ensuite dans l\'éditeur de géo tag pour géolocaliser rapidement une photo.';
 $lang['Si le plugin piwigo_openstreetmap est installé, ses lieux personnels peuvent être importés dans cette liste.'] = 'Si le plugin piwigo_openstreetmap est installé, ses lieux personnels peuvent être importés dans cette liste.';
+//
 $lang['Un éditeur de texte enrichi (Trumbowyg) permet de rédiger ou modifier la description de la photo directement depuis la fenêtre de géolocalisation : mise en forme (gras, italique, souligné, couleurs, polices), listes, liens, mode plein écran.'] = 'Un éditeur de texte enrichi (Trumbowyg) permet de rédiger ou modifier la description de la photo directement depuis la fenêtre de géolocalisation : mise en forme (gras, italique, souligné, couleurs, polices), listes, liens, mode plein écran.';
 $lang['L\'enregistrement de la position GPS et celui de la description sont totalement indépendants : enregistrer l\'un ne modifie ni n\'efface l\'autre.'] = 'L\'enregistrement de la position GPS et celui de la description sont totalement indépendants : enregistrer l\'un ne modifie ni n\'efface l\'autre.';
 $lang['Si une description existante contient une mise en forme HTML complexe, elle s\'affiche en lecture seule pour éviter de l\'altérer involontairement.'] = 'Si une description existante contient une mise en forme HTML complexe, elle s\'affiche en lecture seule pour éviter de l\'altérer involontairement.';
 $lang['L\'enregistrement de la description dans les métadonnées de la photo est automatique. Pour gérer cet enregistrement manuellement, ajoutez'] = 'L\'enregistrement de la description dans les métadonnées de la photo est automatique. Pour gérer cet enregistrement manuellement, ajoutez';
 $lang['dans Local File Editor.'] = 'dans Local File Editor.';
+//
 $lang['Formats de métadonnées GPS'] = 'Formats de métadonnées GPS';
 $lang['Les tags GPS sont enregistrés dans les métadonnées des photos aux formats standards :'] = 'Les tags GPS sont enregistrés dans les métadonnées des photos aux formats standards :';
 $lang['GPSLatitude / GPSLongitude'] = 'GPSLatitude / GPSLongitude';
@@ -191,21 +197,26 @@ $lang['(coordonnées GPS principales)'] = '(coordonnées GPS principales)';
 $lang['GPSLatitudeRef / GPSLongitudeRef'] = 'GPSLatitudeRef / GPSLongitudeRef';
 $lang['(Nord/Sud, Est/Ouest)'] = '(Nord/Sud, Est/Ouest)';
 $lang['Ces formats sont compatibles avec la plupart des logiciels de gestion de photos. Les tags GPS existants créés par d\'autres logiciels (Lightroom, digiKam, etc.) sont reconnus par geo_tag_editor.'] = 'Ces formats sont compatibles avec la plupart des logiciels de gestion de photos. Les tags GPS existants créés par d\'autres logiciels (Lightroom, digiKam, etc.) sont reconnus par geo_tag_editor.';
+//
 $lang['Visualisation des résultats'] = 'Visualisation des résultats';
 $lang['Pour visualiser les résultats sur une carte, il faut installer et activer un plugin de géolocalisation compatible avec Piwigo, comme :'] = 'Pour visualiser les résultats sur une carte, il faut installer et activer un plugin de géolocalisation compatible avec Piwigo, comme :';
+//
 $lang['Permissions requises'] = 'Permissions requises';
 $lang['Les fichiers photo doivent avoir des droits en écriture.'] = 'Les fichiers photo doivent avoir des droits en écriture.';
 $lang['Pour les NAS Synology, il faut donner les droits lecture et écriture au groupe'] = 'Pour les NAS Synology, il faut donner les droits lecture et écriture au groupe';
 $lang['sur les répertoires concernés :'] = 'sur les répertoires concernés :';
+//
 $lang['Compatibilité des chemins'] = 'Compatibilité des chemins';
 $lang['L\'édition des tags GPS fonctionne sur les photos situées dans :'] = 'L\'édition des tags GPS fonctionne sur les photos situées dans :';
 $lang['directement'] = 'directement';
 $lang['via des liens symboliques'] = 'via des liens symboliques';
+//
 $lang['Carte interactive'] = 'Carte interactive';
 $lang['La carte utilise :'] = 'La carte utilise :';
 $lang['pour l\'interface de carte interactive'] = 'pour l\'interface de carte interactive';
 $lang['comme fond de carte'] = 'comme fond de carte';
 $lang['pour la recherche de lieux'] = 'pour la recherche de lieux';
+//
 $lang['Fichiers autres que JPEG'] = 'Fichiers autres que JPEG';
 $lang['Outre les JPEG, le plugin permet de géolocaliser les fichiers PNG, GIF, PDF et les vidéos (mp4, mov, webm).'] = 'Outre les JPEG, le plugin permet de géolocaliser les fichiers PNG, GIF, PDF et les vidéos (mp4, mov, webm).';
 $lang['Ces formats ne permettent pas l\'écriture dans les métadonnées du fichier : les coordonnées GPS et la description sont enregistrées uniquement dans la base de données de Piwigo. Le plugin piwigo-openstreetmap n\'est pas nécessaire pour cet enregistrement, mais un plugin de cartographie est utile pour afficher les résultats.'] = 'Ces formats ne permettent pas l\'écriture dans les métadonnées du fichier : les coordonnées GPS et la description sont enregistrées uniquement dans la base de données de Piwigo. Le plugin piwigo-openstreetmap n\'est pas nécessaire pour cet enregistrement, mais un plugin de cartographie est utile pour afficher les résultats.';
@@ -219,7 +230,7 @@ $lang['Proposé'] = 'Proposé';
 $lang['Par défaut'] = 'Par défaut';
 $lang['Fond de carte'] = 'Fond de carte';
 $lang['Les fonds vectoriels nécessitent WebGL dans le navigateur ; à défaut, ils sont remplacés par la carte OpenStreetMap standard.'] = 'Les fonds vectoriels nécessitent WebGL dans le navigateur ; à défaut, ils sont remplacés par la carte OpenStreetMap standard.';
-$lang['Enregistrer'] = 'Enregistrer';
+// $lang['Enregistrer'] = 'Enregistrer';  //duplicate!
 $lang['Sélectionnez au moins un fond de carte.'] = 'Sélectionnez au moins un fond de carte.';
 $lang['Le fond par défaut a été ajouté aux fonds proposés.'] = 'Le fond par défaut a été ajouté aux fonds proposés.';
 $lang['Vectoriel, noms en caractères latins + locaux'] = 'Vectoriel, noms en caractères latins + locaux';
