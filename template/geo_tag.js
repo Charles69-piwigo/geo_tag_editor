@@ -18,6 +18,7 @@
     var imageSrc = null;
     var imageFile = null; 
     var saveUrl = null;
+    var pwgToken = ''; // jeton anti-CSRF, envoyé avec chaque écriture
     var currentLatitude = null;
     var currentLongitude = null;
     var currentAltitude = null;
@@ -135,6 +136,7 @@ $(document).on('click', '#geotag-open-editor', async function(e) {
   imageSrc = data.image_src;
   imageFile = data.image_file || 'Image #' + data.image_id;
   saveUrl = data.save_url;
+  pwgToken = data.pwg_token || '';
   hasGPS = data.has_gps;
   gpsSource = data.gps_source || 'exif';
   isJpeg = data.is_jpeg !== undefined ? data.is_jpeg : true;
@@ -176,7 +178,7 @@ $(document).on('click', '#geotag-open-editor', async function(e) {
     
     <!-- Header -->
     <div class="modal-header">
-      <h3>📍 ${_('Éditeur de géolocalisation')} (#${imageId}) - ${imageFile}</h3>
+      <h3>📍 ${_('Éditeur de géolocalisation')} (#${escapeHtml(imageId)}) - ${escapeHtml(imageFile)}</h3>
       <button id="geotag-close-modal">&times;</button>
     </div>
     
@@ -190,7 +192,7 @@ $(document).on('click', '#geotag-open-editor', async function(e) {
       
       <!-- Zone image (gauche) -->
       <div class="modal-image-area">
-        ${imageSrc ? `<img src="${imageSrc}" alt="Image" />` : ''}
+        ${imageSrc ? `<img src="${escapeHtml(imageSrc)}" alt="Image" />` : ''}
 
         <!-- Description de l'image (sous la photo) -->
         <div class="description-section">
@@ -288,7 +290,7 @@ $('body').append(modalHtml);
 $('.modal-image-area img').on('error', function() {
   $(this).replaceWith(
     '<div style="padding:16px;color:#c00;background:#fee;border:1px solid #f99;border-radius:4px;font-size:13px;text-align:center;">' +
-    '⚠️ Image inaccessible<br><small>' + imageSrc + '</small></div>'
+    '⚠️ Image inaccessible<br><small>' + escapeHtml(imageSrc) + '</small></div>'
   );
 });
 
@@ -646,9 +648,10 @@ function placeMarker(lat, lon) {
       var html = '';
       
       results.slice(0, 10).forEach(function(result) {
-        html += '<div class="geotag-search-result-item" data-lat="' + result.lat + '" data-lon="' + result.lon + '">';
-        html += '<div class="geotag-search-result-name">' + (result.name || result.display_name.split(',')[0]) + '</div>';
-        html += '<div class="geotag-search-result-display">' + result.display_name + '</div>';
+        // Données externes (Nominatim / OpenStreetMap, modifiables par n'importe qui) : échappées
+        html += '<div class="geotag-search-result-item" data-lat="' + escapeHtml(result.lat) + '" data-lon="' + escapeHtml(result.lon) + '">';
+        html += '<div class="geotag-search-result-name">' + escapeHtml(result.name || result.display_name.split(',')[0]) + '</div>';
+        html += '<div class="geotag-search-result-display">' + escapeHtml(result.display_name) + '</div>';
         html += '</div>';
       });
       
@@ -970,6 +973,7 @@ function openGoogleLens(imgId) {
       // Créer un FormData pour envoyer en POST
       var formData = new FormData();
       formData.append('image_id', imageId);
+      formData.append('pwg_token', pwgToken);
       if (hasGPS) {
         formData.append('latitude', currentLatitude);
         formData.append('longitude', currentLongitude);
@@ -1074,6 +1078,7 @@ function openGoogleLens(imgId) {
       
       var formData = new FormData();
       formData.append('image_id', imageId);
+      formData.append('pwg_token', pwgToken);
       
       $.ajax({
         url: removeUrl,
@@ -1366,6 +1371,7 @@ updateAddPlaceButton();
         method: 'POST',
         data: {
           method: 'geotag.addPlace',
+          pwg_token: pwgToken,
           name: name,
           latitude: currentLatitude,
           longitude: currentLongitude

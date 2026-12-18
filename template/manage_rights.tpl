@@ -1,4 +1,4 @@
-<div id="manage_rights_tab">
+<div id="manage_rights_tab" data-pwg-token="{$PWG_TOKEN}">
     <h2>{'Gestion des droits de géolocalisation'|@translate}</h2>
     
     <!-- Mode de fonctionnement -->
@@ -11,6 +11,7 @@
         
         <form method="post" action="{$GEOTAG_ADMIN}" id="rights_mode_form">
             <input type="hidden" name="action" value="save_rights_config">
+            <input type="hidden" name="pwg_token" value="{$PWG_TOKEN}">
             
             <label style="display:block; margin-bottom:10px;">
                 <input type="radio" name="mode" value="all" {if $RIGHTS_MODE == 'all'}checked{/if}>

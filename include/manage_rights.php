@@ -10,6 +10,7 @@ include_once(GEOTAG_PATH . 'lib/rights_manager.php');
 $template->func_combine_script(array(
     'id' => 'admin_rights',
     'path' => GEOTAG_PATH . 'js/admin_rights.js',
+    'version' => @filemtime(GEOTAG_PATH . 'js/admin_rights.js'),
     'require' => 'jquery'
 ));
 
@@ -41,6 +42,7 @@ $config = get_geotag_rights_config();
 
 // Traitement des actions AJAX
 if (isset($_POST['action'])) {
+    check_pwg_token(); // jeton anti-CSRF (envoyé par js/*.js et le formulaire)
     switch ($_POST['action']) {
 case 'save_rights_config':
     $mode = isset($_POST['mode']) ? $_POST['mode'] : 'all';
@@ -120,6 +122,7 @@ $geotag_users = get_geotag_group_users();
 // Assigner les variables au template
 $template->assign(array(
     'RIGHTS_MODE' => $config['mode'],
+    'PWG_TOKEN' => get_pwg_token(),
     'GEOTAG_USERS' => $geotag_users,
     'USERS_CONFIG' => json_encode($config['users']),
     'GEOTAG_ADMIN' => GEOTAG_ADMIN . '&tab=manage_rights',

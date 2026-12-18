@@ -30,6 +30,9 @@ function plugin_uninstall()
 
     // Configuration des fonds de carte
     pwg_query("DELETE FROM " . CONFIG_TABLE . " WHERE param = 'geo_tag_editor_basemaps'");
+
+    // Configuration des droits (onglet Gestion des droits)
+    pwg_query("DELETE FROM " . CONFIG_TABLE . " WHERE param = 'geotag_rights_config'");
 }
 
 // Désactivation du plugin

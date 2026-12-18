@@ -144,7 +144,7 @@ $lang['Erreur inconnue'] = 'Unbekannter Fehler';
 $lang['Erreur'] = 'Fehler';
 $lang['Erreur de communication'] = 'Kommunikationsfehler';
 
-$lang['Clic droit sur l\'image → “Rechercher une image avec Google Lens”'] = 'Rechtsklick auf das Bild → „Mit Google Lens nach Bild suchen”';
+$lang['Clic droit sur l\'image → "Rechercher une image avec Google Lens"'] = 'Rechtsklick auf das Bild → „Mit Google Lens nach Bild suchen”';
 
 // ==================== MESSAGES (entkoppelte GPS/Beschreibung-Speicherung) ====================
 $lang['Veuillez placer un marqueur sur la carte ou saisir une description'] = 'Bitte setzen Sie eine Markierung auf der Karte oder geben Sie eine Beschreibung ein';

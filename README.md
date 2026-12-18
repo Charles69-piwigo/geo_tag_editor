@@ -32,9 +32,11 @@ Page du plugin : <https://piwigo.org/ext/extension_view.php?eid=1057>
 
 Les positions GPS déjà écrites par d'autres logiciels (Lightroom, digiKam…) sont reconnues. Pour les PDF et les vidéos, l'éditeur affiche la miniature (image représentative).
 
+Dans un JPEG, seules la position GPS et la description sont modifiées : les autres métadonnées (appareil, objectif, numéros de série, MakerNotes, mots-clés IPTC, XMP, profil couleur…) et l'image elle-même restent intactes, octet pour octet. Le fichier est écrit à côté puis renommé, jamais laissé à moitié écrit.
+
 ### Prérequis
 
-- Piwigo avec PHP 7.4 ou plus. L'écriture des métadonnées se fait en PHP pur (bibliothèque PEL incluse) ; l'extension `imagick` n'est utilisée qu'en secours pour la lecture.
+- Piwigo avec PHP 7.4 ou plus. L'écriture des métadonnées se fait en PHP pur, sans exiftool ni bibliothèque externe ; l'extension `imagick` n'est utilisée qu'en secours pour la lecture.
 - PHP doit pouvoir **écrire** dans les fichiers photo. Sur un NAS Synology, donner lecture et écriture au groupe `http` sur `./_data`, `./upload` et `./galleries`.
 - Photos dans `./upload` ou `./galleries` (liens symboliques acceptés).
 - Le navigateur charge Leaflet et MapLibre GL depuis unpkg.com, et les fonds de carte depuis leurs serveurs respectifs (accès Internet nécessaire).
@@ -68,13 +70,14 @@ Les webmestres et administrateurs ont toujours accès. Pour d'autres utilisateur
 | Tous les albums | toutes les photos qu'ils peuvent voir |
 | Sélectif par utilisateur | les photos de 5 albums au plus par utilisateur, sous-albums inclus |
 
+La liste des lieux personnels n'est accessible qu'aux administrateurs et aux membres du groupe `GeoTag`.
+
 ### Langues
 
-Français, anglais, allemand, russe. Éditeur de description aussi en italien.
+Français, anglais, allemand, russe, italien.
 
 ### Licence et composants tiers
 
-- [PEL](https://github.com/pel/pel) (lecture / écriture EXIF), GPL
 - [Trumbowyg](https://alex-d.github.io/Trumbowyg/) (éditeur de texte enrichi), MIT
 - [Leaflet](https://leafletjs.com), [MapLibre GL](https://maplibre.org) — chargés depuis unpkg.com
 - Fonds de carte : © contributeurs [OpenStreetMap](https://www.openstreetmap.org/copyright), [OpenFreeMap](https://openfreemap.org), [CARTO](https://carto.com/attributions), [OpenTopoMap](https://opentopomap.org), Esri
@@ -110,9 +113,11 @@ Plugin page: <https://piwigo.org/ext/extension_view.php?eid=1057>
 
 GPS positions already written by other software (Lightroom, digiKam…) are recognised. For PDFs and videos, the editor shows the thumbnail (representative image).
 
+In a JPEG, only the GPS position and the description are changed: all other metadata (camera, lens, serial numbers, MakerNotes, IPTC keywords, XMP, colour profile…) and the image itself stay intact, byte for byte. The file is written alongside and then renamed, never left half-written.
+
 ### Requirements
 
-- Piwigo with PHP 7.4 or later. Metadata is written in pure PHP (bundled PEL library); the `imagick` extension is only used as a fallback for reading.
+- Piwigo with PHP 7.4 or later. Metadata is written in pure PHP, without exiftool or any external library; the `imagick` extension is only used as a fallback for reading.
 - PHP must be able to **write** to the photo files. On a Synology NAS, give the `http` group read and write access to `./_data`, `./upload` and `./galleries`.
 - Photos in `./upload` or `./galleries` (symbolic links supported).
 - The browser loads Leaflet and MapLibre GL from unpkg.com, and the basemaps from their own servers (Internet access required).
@@ -146,13 +151,14 @@ Webmasters and administrators always have access. For other users, create a Piwi
 | All albums | every photo they can see |
 | Selective per user | photos from at most 5 albums per user, sub-albums included |
 
+The personal places list is only available to administrators and members of the `GeoTag` group.
+
 ### Languages
 
-French, English, German, Russian. Description editor also in Italian.
+French, English, German, Russian, Italian.
 
 ### License and third-party components
 
-- [PEL](https://github.com/pel/pel) (EXIF read / write), GPL
 - [Trumbowyg](https://alex-d.github.io/Trumbowyg/) (rich-text editor), MIT
 - [Leaflet](https://leafletjs.com), [MapLibre GL](https://maplibre.org) — loaded from unpkg.com
 - Basemaps: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [OpenFreeMap](https://openfreemap.org), [CARTO](https://carto.com/attributions), [OpenTopoMap](https://opentopomap.org), Esri

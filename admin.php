@@ -1,5 +1,6 @@
 <?php
 defined('PHPWG_ROOT_PATH') or die('Hacking attempt!');
+check_status(ACCESS_ADMINISTRATOR);
 
 // Charger les fonctions
 include_once(GEOTAG_PATH . 'include/functions_admin.inc.php');

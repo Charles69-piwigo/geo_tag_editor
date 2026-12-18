@@ -1,4 +1,9 @@
 jQuery(document).ready(function($) {
+
+    // Jeton anti-CSRF, envoyé avec chaque requête POST de la page
+    function getPwgToken() {
+        return $('#manage_rights_tab').data('pwg-token') || '';
+    }
     
     // Fonction de traduction
     function _(key) {
@@ -106,6 +111,7 @@ jQuery(document).ready(function($) {
             type: 'POST',
             data: {
                 action: 'get_user_albums',
+                pwg_token: getPwgToken(),
                 user_id: userId
             },
             dataType: 'json',
@@ -226,7 +232,7 @@ jQuery(document).ready(function($) {
         var $item = $('<li>')
             .attr('data-cat-id', catId)
             .html(`
-                <span>${catName} ${_('sub_albums_included')}</span>
+                <span>${$('<span>').text(catName).html()} ${_('sub_albums_included')}</span>
                 <span class="remove_album" data-user-id="${userId}" data-cat-id="${catId}">[×]</span>
             `);
         
@@ -323,6 +329,7 @@ jQuery(document).ready(function($) {
             type: 'POST',
             data: {
                 action: 'save_rights_config',
+                pwg_token: getPwgToken(),
                 mode: mode,
                 users: JSON.stringify(usersConfigData)
             },

@@ -66,6 +66,7 @@ $template->append('footer_elements', '
 
 // Traitement des actions AJAX via $_POST
 if (isset($_POST['action'])) {
+    check_pwg_token(); // jeton anti-CSRF (envoyé par js/*.js et le formulaire)
     switch ($_POST['action']) {
         case 'toggle_enabled':
             $enabled = $_POST['enabled'] === 'true';
@@ -144,6 +145,8 @@ if (isset($_POST['action'])) {
 // Préparer les données pour le template
 $template->assign(array(
     'GEOTAG_PATH' => GEOTAG_PATH,
+    'PWG_TOKEN' => get_pwg_token(),
+    'PLACES_JS_VERSION' => @filemtime(GEOTAG_PATH . 'js/manage_places.js'),
     'PLACES_ENABLED' => $places_manager->is_enabled(),
     'HAS_OSM_PLUGIN' => $places_manager->osm_plugin_exists(),
 ));

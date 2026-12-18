@@ -181,16 +181,26 @@ public function update_place($id, $name, $latitude, $longitude) {
     }
     
     /**
+     * Table des lieux de piwigo-openstreetmap : ce plugin la nomme avec le préfixe
+     * de l'installation ($prefixeTable . 'osm_places'), pas forcément "piwigo_".
+     */
+    private function osm_table() {
+        global $prefixeTable;
+        return $prefixeTable . 'osm_places';
+    }
+
+    /**
      * Vérifier si piwigo_openstreetmap est installé
      */
     public function osm_plugin_exists() {
-        $osm_table = 'piwigo_osm_places';
-        
-        $query = "SHOW TABLES LIKE '" . $osm_table . "'";
+        // "_" est un joker dans LIKE : on l'échappe pour chercher le nom exact
+        $pattern = str_replace('_', '\\_', pwg_db_real_escape_string($this->osm_table()));
+
+        $query = "SHOW TABLES LIKE '" . $pattern . "'";
         $result = pwg_query($query);
         return pwg_db_num_rows($result) > 0;
     }
-    
+
     /**
      * Récupérer les lieux du plugin OSM
      */
@@ -198,10 +208,8 @@ public function update_place($id, $name, $latitude, $longitude) {
         if (!$this->osm_plugin_exists()) {
             return array();
         }
-        
-        $osm_table = 'piwigo_osm_places';
-        
-        $query = "SELECT * FROM " . $osm_table . " ORDER BY name ASC";
+
+        $query = "SELECT * FROM " . $this->osm_table() . " ORDER BY name ASC";
         return query2array($query);
     }
     

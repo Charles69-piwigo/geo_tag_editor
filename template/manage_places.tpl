@@ -1,4 +1,4 @@
-<div id="geotag-places-admin" class="geotag-places-admin-container">
+<div id="geotag-places-admin" class="geotag-places-admin-container" data-pwg-token="{$PWG_TOKEN}">
     <h2>{'Gestion des lieux personnels'|translate}</h2>
     
     <!-- Activation / Désactivation -->
@@ -321,4 +321,4 @@
 }
 </style>
 
-<script src="{$GEOTAG_PATH}js/manage_places.js"></script>
+<script src="{$GEOTAG_PATH}js/manage_places.js?v={$PLACES_JS_VERSION}"></script>

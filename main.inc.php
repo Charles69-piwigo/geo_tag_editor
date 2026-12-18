@@ -10,6 +10,40 @@ Has Settings: webmaster
 
 //============= VERSIONS ============================================
 /*
+version 2.5 - 18/12/2026 (regroupe 2.4a.1, 2.4a.2, 2.4a.3)
+    corrigé : l'enregistrement ou la suppression du GPS effaçait des balises EXIF du fichier
+    (objectif : LensModel, LensSpecification, LensSerialNumber ; numéro de série du boîtier...),
+    inconnues de la bibliothèque PEL qui réécrivait tout le bloc EXIF. Le GPS est désormais écrit
+    octet par octet en PHP pur : seul le répertoire GPS change, le reste de l'EXIF (MakerNotes,
+    vignette...) est recopié tel quel ; écriture dans un fichier temporaire puis renommage
+    corrigé : l'enregistrement de la description effaçait les autres ressources Photoshop du
+    bloc IPTC (résolution, vignette Photoshop, condensé IPTC) et plaçait ce bloc avant l'en-tête
+    JFIF ; seule la ressource IPTC est désormais remplacée, à sa place, condensé recalculé,
+    image vérifiée identique, écriture par fichier temporaire
+    supprimé : bibliothèque PEL (lib/pel)
+    sécurité (audit selon les règles piwigo-skills) :
+    - jeton anti-CSRF (pwg_token) exigé par les web services qui écrivent (geotag.saveGPS,
+      geotag.removeGPS, geotag.addPlace) et par les actions des onglets admin Lieux personnels et
+      Gestion des droits ; ces web services n'acceptent plus que le POST (l'option array('POST')
+      était ignorée par Piwigo, remplacée par 'post_only')
+    - geotag.getGPS lisait les coordonnées de n'importe quelle photo pour n'importe quel visiteur :
+      réservé à qui peut éditer la photo (réponse 404 sinon, comme une photo absente)
+    - geotag.getPlaces et geotag.addPlace réservés aux administrateurs et au groupe GeoTag ;
+      ajout refusé si les lieux personnels sont désactivés
+    - droits d'édition : la photo doit être visible par l'utilisateur (albums interdits, niveau de
+      confidentialité, get_sql_condition_FandF) ; en mode sélectif, seuls ses albums visibles comptent
+    - XSS : résultats de recherche Nominatim, nom de fichier et adresse de l'image dans l'éditeur,
+      nom d'album dans l'onglet Gestion des droits, désormais échappés
+    - image_id validé comme entier ; index.php de redirection dans chaque dossier ;
+      check_status(ACCESS_ADMINISTRATOR) en tête de admin.php ; déclaration en double de
+      geotag.removeGPS supprimée
+    corrigé : la désinstallation laissait la configuration des droits (geotag_rights_config)
+    corrigé : l'import des lieux depuis piwigo-openstreetmap cherchait toujours la table
+    "piwigo_osm_places" ; il utilise maintenant le préfixe de tables de l'installation
+    corrigé : geo_tag.js et manage_places.js chargés avec un numéro de version (date du fichier),
+    pour que le navigateur ne garde pas l'ancienne version après une mise à jour
+    corrigé : traduction allemande de l'aide Google Lens jamais affichée (guillemets de la clé)
+
 version 2.4a - 18/12/2026
     ajouté : traduction italienne (contribution de Giovanni Fasano, PR #1) ; liste des lieux
     personnels plus compacte et plus haute (jusqu'à la moitié de la fenêtre) ; curseur en croix
@@ -188,6 +222,39 @@ require_once(GEOTAG_PATH . 'img/icon_svg.php');
 
 
 // ==================== VÉRIFICATION DES DROITS ====================
+// Jeton anti-CSRF des web services qui écrivent (même jeton que les formulaires de Piwigo)
+function geo_tag_check_ws_token($params)
+{
+  if (!isset($params['pwg_token']) || !is_string($params['pwg_token'])
+      || !hash_equals(get_pwg_token(), $params['pwg_token'])) {
+    return new PwgError(403, 'Invalid security token');
+  }
+  return null;
+}
+
+// Utilisateur autorisé à se servir de l'éditeur, indépendamment d'une photo précise
+// (admin / webmaster, ou membre du groupe GeoTag)
+function geo_tag_user_is_editor()
+{
+  global $user;
+
+  if (is_admin() || is_webmaster()) {
+    return true;
+  }
+  if (is_a_guest()) {
+    return false;
+  }
+
+  $query = '
+    SELECT COUNT(*) as count
+    FROM '.USER_GROUP_TABLE.' ug
+    JOIN '.GROUPS_TABLE.' g ON ug.group_id = g.id
+    WHERE ug.user_id = '.intval($user['id']).'
+    AND g.name = \'GeoTag\'';
+  $row = pwg_db_fetch_assoc(pwg_query($query));
+  return $row['count'] > 0;
+}
+
 function geo_tag_user_can_edit($image_id)
 {
   global $user;
@@ -209,24 +276,44 @@ function geo_tag_user_can_edit($image_id)
   if ($row['count'] == 0) {
     return false;
   }
-  
+
+  $image_id = intval($image_id);
+
+  // La photo doit être visible par l'utilisateur (albums interdits, niveau de
+  // confidentialité) : on ne géolocalise que ce qu'on peut voir. Seuls les albums
+  // visibles comptent ensuite pour le mode sélectif.
+  $query = '
+    SELECT DISTINCT category_id
+    FROM '.IMAGE_CATEGORY_TABLE.' ic
+    JOIN '.IMAGES_TABLE.' i ON i.id = ic.image_id
+    WHERE ic.image_id = '.$image_id.'
+    '.get_sql_condition_FandF(
+      array('forbidden_categories' => 'ic.category_id', 'visible_images' => 'i.id'),
+      'AND'
+    );
+  $visible_categories = query2array($query, null, 'category_id');
+  if (empty($visible_categories)) {
+    return false;
+  }
+
   $config = get_geotag_rights_config();
-  
+
   if ($config['mode'] === 'all') {
     return true;
   }
-  
+
   if ($config['mode'] === 'selective') {
     if (!isset($config['users'][$user['id']]) || empty($config['users'][$user['id']])) {
       return false;
     }
-    
+
     $authorized_categories = $config['users'][$user['id']];
-    
+
     $query = '
       SELECT category_id
       FROM '.IMAGE_CATEGORY_TABLE.'
-      WHERE image_id = '.$image_id;
+      WHERE image_id = '.$image_id.'
+        AND category_id IN ('.implode(',', array_map('intval', $visible_categories)).')';
     
     $result = pwg_query($query);
     $image_categories = array();
@@ -384,7 +471,7 @@ function geo_tag_load_scripts()
   ' . $trumbowyg_lang_script . '
   ' . geotag_basemaps_js_config() . '
   <script src="' . GEOTAG_PATH . 'js/geotag_basemap.js"></script>
-  <script src="' . GEOTAG_PATH . 'template/geo_tag.js"></script>
+  <script src="' . GEOTAG_PATH . 'template/geo_tag.js?v=' . @filemtime(GEOTAG_PATH . 'template/geo_tag.js') . '"></script>
   ');
 }
 
@@ -495,7 +582,8 @@ WHERE id = ' . intval($image_id);
     'description' => $description,
     'description_is_readonly' => $description_is_readonly,
     'erase_metadata_enabled' => $erase_metadata_enabled,
-    'save_url' => get_root_url() . 'ws.php?format=json&method=geotag.saveGPS'
+    'save_url' => get_root_url() . 'ws.php?format=json&method=geotag.saveGPS',
+    'pwg_token' => get_pwg_token()
   );
   
   $button_data_json = htmlspecialchars(json_encode($button_data), ENT_QUOTES, 'UTF-8');
@@ -546,10 +634,11 @@ function geo_tag_add_ws_methods($arr)
       'altitude' => array('default' => null),
       'description' => array('default' => null),
       'erase_metadata' => array('default' => null),
+      'pwg_token' => array('default' => null),
     ),
     'Save GPS coordinates and description to image metadata',
     null,
-    array('POST')
+    array('post_only' => true)
   );
   
   $service->addMethod(
@@ -566,22 +655,12 @@ function geo_tag_add_ws_methods($arr)
     'geotag_ws_remove_gps',
     array(
       'image_id' => array('default' => null),
+      'pwg_token' => array('default' => null),
     ),
     'Remove GPS coordinates from image metadata',
     null,
-    array('POST')
+    array('post_only' => true)
   );
-$service->addMethod(
-    'geotag.removeGPS',
-    'geotag_ws_remove_gps',
-    array(
-      'image_id' => array('default' => null),
-    ),
-    'Remove GPS coordinates from image metadata',
-    null,
-    array('POST')
-  );
-  
   // Lieux personnels
   $service->addMethod(
     'geotag.checkPlacesEnabled',
@@ -604,10 +683,11 @@ $service->addMethod(
       'name' => array('default' => null),
       'latitude' => array('default' => null),
       'longitude' => array('default' => null),
+      'pwg_token' => array('default' => null),
     ),
     'Add a new personal place',
     null,
-    array('POST')
+    array('post_only' => true)
   );
 }
 
@@ -618,7 +698,12 @@ function geotag_ws_save_gps($params, &$service)
 {
   global $conf;
 
-  if (empty($params['image_id'])) {
+  $token_error = geo_tag_check_ws_token($params);
+  if ($token_error !== null) {
+    return $token_error;
+  }
+
+  if (empty($params['image_id']) || !ctype_digit((string)$params['image_id'])) {
     return new PwgError(WS_ERR_INVALID_PARAM, 'Missing image_id');
   }
 
@@ -781,10 +866,16 @@ WHERE id = ' . intval($params['image_id']);
 // ==================== FONCTION WEB SERVICE: RÉCUPÉRER GPS ====================
 function geotag_ws_get_gps($params, &$service)
 {
-  if (empty($params['image_id'])) {
+  if (empty($params['image_id']) || !ctype_digit((string)$params['image_id'])) {
     return new PwgError(WS_ERR_INVALID_PARAM, 'Missing image_id');
   }
-  
+
+  // Lecture réservée à qui peut éditer cette photo : sinon n'importe quel visiteur
+  // lirait les coordonnées d'une photo privée (même réponse que pour une photo absente).
+  if (!geo_tag_user_can_edit($params['image_id'])) {
+    return new PwgError(404, 'Image not found');
+  }
+
   $query = '
 SELECT path
 FROM ' . IMAGES_TABLE . '
@@ -818,7 +909,12 @@ WHERE id = ' . intval($params['image_id']);
 // ==================== FONCTION WEB SERVICE: SUPPRIMER GPS ====================
 function geotag_ws_remove_gps($params, &$service)
 {
-  if (empty($params['image_id'])) {
+  $token_error = geo_tag_check_ws_token($params);
+  if ($token_error !== null) {
+    return $token_error;
+  }
+
+  if (empty($params['image_id']) || !ctype_digit((string)$params['image_id'])) {
     return new PwgError(WS_ERR_INVALID_PARAM, 'Missing image_id');
   }
   
@@ -902,6 +998,11 @@ function geotag_ws_check_places_enabled($params, &$service)
 // ==================== FONCTION WEB SERVICE: RÉCUPÉRER LES LIEUX ====================
 function geotag_ws_get_places($params, &$service)
 {
+  // Lieux personnels : réservés aux utilisateurs de l'éditeur
+  if (!geo_tag_user_is_editor()) {
+    return new PwgError(403, 'Access denied');
+  }
+
   include_once(GEOTAG_PATH . 'lib/geotag_places_manager.php');
   $places_manager = new GeoTagEditorPlaces();
   
@@ -916,6 +1017,15 @@ function geotag_ws_get_places($params, &$service)
 // ==================== FONCTION WEB SERVICE: AJOUTER UN LIEU ====================
 function geotag_ws_add_place($params, &$service)
 {
+  $token_error = geo_tag_check_ws_token($params);
+  if ($token_error !== null) {
+    return $token_error;
+  }
+
+  if (!geo_tag_user_is_editor()) {
+    return new PwgError(403, 'Access denied');
+  }
+
   if (empty($params['name'])) {
     return new PwgError(WS_ERR_INVALID_PARAM, 'Missing name');
   }
@@ -926,7 +1036,11 @@ function geotag_ws_add_place($params, &$service)
   
   include_once(GEOTAG_PATH . 'lib/geotag_places_manager.php');
   $places_manager = new GeoTagEditorPlaces();
-  
+
+  if (!$places_manager->is_enabled()) {
+    return new PwgError(403, 'Personal places are disabled');
+  }
+
   $name = $params['name'];
   $latitude = floatval($params['latitude']);
   $longitude = floatval($params['longitude']);

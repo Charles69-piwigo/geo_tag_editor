@@ -12,6 +12,12 @@
     let selectedPlaceId = null;
     let editingPlaceId = null;
     let L = null; // Référence globale à Leaflet
+
+    // Jeton anti-CSRF, ajouté à chaque requête POST de la page
+    function tokenParam() {
+        const root = document.getElementById('geotag-places-admin');
+        return '&pwg_token=' + encodeURIComponent(root ? (root.dataset.pwgToken || '') : '');
+    }
     
     // Initialisation au chargement du DOM
     document.addEventListener('DOMContentLoaded', function() {
@@ -81,7 +87,7 @@
         fetch('', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'action=toggle_enabled&enabled=' + enabled
+            body: 'action=toggle_enabled&enabled=' + enabled + tokenParam()
         })
         .then(response => response.text())
         .then(html => {
@@ -146,7 +152,7 @@
         fetch('', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'action=get_places'
+            body: 'action=get_places' + tokenParam()
         })
         .then(response => response.json())
         .then(data => {
@@ -396,7 +402,7 @@ html += '</div>';
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: 'action=add_place&name=' + encodeURIComponent(name) + 
-                  '&latitude=' + pos.lat + '&longitude=' + pos.lng
+                  '&latitude=' + pos.lat + '&longitude=' + pos.lng + tokenParam()
         })
         .then(response => response.json())
         .then(data => {
@@ -452,7 +458,7 @@ html += '</div>';
             body: 'action=update_place&id=' + id + 
                   '&name=' + encodeURIComponent(name) + 
                   '&latitude=' + place.latitude + 
-                  '&longitude=' + place.longitude
+                  '&longitude=' + place.longitude + tokenParam()
         })
         .then(response => response.json())
         .then(data => {
@@ -491,7 +497,7 @@ html += '</div>';
         fetch('', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'action=delete_place&id=' + id
+            body: 'action=delete_place&id=' + id + tokenParam()
         })
         .then(response => response.json())
         .then(data => {
@@ -532,7 +538,7 @@ html += '</div>';
         fetch('', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'action=import_from_osm&conflict_mode=' + mode
+            body: 'action=import_from_osm&conflict_mode=' + mode + tokenParam()
         })
         .then(response => response.json())
         .then(data => {
