@@ -41,7 +41,7 @@
             </p>
 
             <p class="formButtons">
-                <button type="submit" name="save_basemaps" value="1" class="buttonLike">{'Enregistrer'|@translate}</button>
+                <button type="submit" name="save_basemaps" value="1" class="buttonLike">{'Save'|@translate}</button>
             </p>
         </form>
     </fieldset>

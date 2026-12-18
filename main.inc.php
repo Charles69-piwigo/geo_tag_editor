@@ -10,6 +10,13 @@ Has Settings: webmaster
 
 //============= VERSIONS ============================================
 /*
+version 2.4a - 18/12/2026
+    ajouté : traduction italienne (contribution de Giovanni Fasano, PR #1) ; liste des lieux
+    personnels plus compacte et plus haute (jusqu'à la moitié de la fenêtre) ; curseur en croix
+    sur la carte de l'éditeur
+    corrigé : bouton "Enregistrer" des onglets Fonds de carte et Lieux personnels : clé "Save" du
+    cœur de Piwigo (traduite dans toutes ses langues) au lieu d'une clé propre au plugin
+
 version 2.4 - 10/12/2026
     ajouté : onglet admin "Fonds de carte" pour choisir les fonds proposés (OpenFreeMap Liberty /
     Bright / Positron, OpenStreetMap, OpenStreetMap France, CARTO Voyager, OpenTopoMap, satellite

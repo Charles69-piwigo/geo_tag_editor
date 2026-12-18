@@ -230,7 +230,6 @@ $lang['Proposé'] = 'Proposé';
 $lang['Par défaut'] = 'Par défaut';
 $lang['Fond de carte'] = 'Fond de carte';
 $lang['Les fonds vectoriels nécessitent WebGL dans le navigateur ; à défaut, ils sont remplacés par la carte OpenStreetMap standard.'] = 'Les fonds vectoriels nécessitent WebGL dans le navigateur ; à défaut, ils sont remplacés par la carte OpenStreetMap standard.';
-// $lang['Enregistrer'] = 'Enregistrer';  //duplicate!
 $lang['Sélectionnez au moins un fond de carte.'] = 'Sélectionnez au moins un fond de carte.';
 $lang['Le fond par défaut a été ajouté aux fonds proposés.'] = 'Le fond par défaut a été ajouté aux fonds proposés.';
 $lang['Vectoriel, noms en caractères latins + locaux'] = 'Vectoriel, noms en caractères latins + locaux';

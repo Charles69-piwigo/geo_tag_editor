@@ -72,7 +72,8 @@
      */
     function savePlacesEnabled(enabled) {
         const btn = document.getElementById('btn-save-places-enabled');
-        
+        const btnLabel = btn.textContent; // libellé traduit, remis en cas d'erreur
+
         btn.disabled = true;
         btn.textContent = 'Enregistrement...';
         
@@ -91,7 +92,7 @@
             console.error('Erreur:', error);
             alert('Erreur lors de la sauvegarde');
             btn.disabled = false;
-            btn.textContent = 'Enregistrer';
+            btn.textContent = btnLabel;
         });
     }
     

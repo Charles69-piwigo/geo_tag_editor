@@ -11,7 +11,7 @@
         <p class="description">
             {'Permet de créer une liste de lieux fréquemment utilisés pour géolocaliser rapidement vos photos.'|translate}
         
-        <button type="button" id="btn-save-places-enabled" class="buttonLike">{'Enregistrer'|translate}</button>
+        <button type="button" id="btn-save-places-enabled" class="buttonLike">{'Save'|translate}</button>
 </p>
     </fieldset>
     
