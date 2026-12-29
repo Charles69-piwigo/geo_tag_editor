@@ -39,7 +39,8 @@ Dans un JPEG, seules la position GPS et la description sont modifiées : les aut
 - Piwigo avec PHP 7.4 ou plus. L'écriture des métadonnées se fait en PHP pur, sans exiftool ni bibliothèque externe ; l'extension `imagick` n'est utilisée qu'en secours pour la lecture.
 - PHP doit pouvoir **écrire** dans les fichiers photo. Sur un NAS Synology, donner lecture et écriture au groupe `http` sur `./_data`, `./upload` et `./galleries`.
 - Photos dans `./upload` ou `./galleries` (liens symboliques acceptés).
-- Le navigateur charge Leaflet et MapLibre GL depuis unpkg.com, et les fonds de carte depuis leurs serveurs respectifs (accès Internet nécessaire).
+- Compatible avec le thème Macadamia de Piwigo 17 (bouton dans le menu de la roue dentée).
+- Le navigateur charge les fonds de carte depuis leurs serveurs respectifs, et la recherche de lieux interroge Nominatim (accès Internet nécessaire). Leaflet et MapLibre GL sont inclus dans le plugin.
 - Pour **afficher** les photos géolocalisées sur une carte aux visiteurs, installer un plugin de cartographie, par exemple [piwigo-openstreetmap](https://fr.piwigo.org/ext/index.php?eid=701).
 
 ### Installation
@@ -76,10 +77,22 @@ La liste des lieux personnels n'est accessible qu'aux administrateurs et aux mem
 
 Français, anglais, allemand, russe, italien.
 
+### Version 3.0 (29/12/2026)
+
+- Compatible avec Piwigo 16.5 et 17
+- Thème Macadamia de Piwigo 17 pris en charge
+- Leaflet et MapLibre inclus dans le plugin (plus de chargement depuis un CDN)
+- Licence GPL version 2 ou ultérieure
+
 ### Licence et composants tiers
 
+Copyright (C) 2025-2026 Charles69. GNU General Public License, version 2 ou, à votre choix, toute version ultérieure : voir `LICENSE`.
+
+Traduction italienne et améliorations : Giovanni Fasano (Gvf63).
+
 - [Trumbowyg](https://alex-d.github.io/Trumbowyg/) (éditeur de texte enrichi), MIT
-- [Leaflet](https://leafletjs.com), [MapLibre GL](https://maplibre.org) — chargés depuis unpkg.com
+- [Leaflet](https://leafletjs.com) (BSD 2-Clause), [MapLibre GL](https://maplibre.org) (BSD 3-Clause) et maplibre-gl-leaflet (ISC) — inclus dans le plugin
+- Polices [Roboto](https://github.com/googlefonts/roboto-classic) et [Raleway](https://github.com/impallari/Raleway), SIL Open Font License 1.1
 - Fonds de carte : © contributeurs [OpenStreetMap](https://www.openstreetmap.org/copyright), [OpenFreeMap](https://openfreemap.org), [CARTO](https://carto.com/attributions), [OpenTopoMap](https://opentopomap.org), Esri
 - Recherche de lieux : [Nominatim](https://nominatim.org)
 
@@ -120,7 +133,8 @@ In a JPEG, only the GPS position and the description are changed: all other meta
 - Piwigo with PHP 7.4 or later. Metadata is written in pure PHP, without exiftool or any external library; the `imagick` extension is only used as a fallback for reading.
 - PHP must be able to **write** to the photo files. On a Synology NAS, give the `http` group read and write access to `./_data`, `./upload` and `./galleries`.
 - Photos in `./upload` or `./galleries` (symbolic links supported).
-- The browser loads Leaflet and MapLibre GL from unpkg.com, and the basemaps from their own servers (Internet access required).
+- Works with the Macadamia theme of Piwigo 17 (button in the gear menu).
+- The browser loads the basemaps from their own servers, and place search queries Nominatim (Internet access required). Leaflet and MapLibre GL are bundled with the plugin.
 - To **show** geotagged photos on a map to visitors, install a mapping plugin, e.g. [piwigo-openstreetmap](https://fr.piwigo.org/ext/index.php?eid=701).
 
 ### Installation
@@ -157,9 +171,21 @@ The personal places list is only available to administrators and members of the 
 
 French, English, German, Russian, Italian.
 
+### Version 3.0 (2026-12-29)
+
+- Compatible with Piwigo 16.5 and 17
+- Macadamia theme of Piwigo 17 supported
+- Leaflet and MapLibre bundled with the plugin (no longer loaded from a CDN)
+- License: GPL version 2 or later
+
 ### License and third-party components
 
+Copyright (C) 2025-2026 Charles69. GNU General Public License, version 2 or, at your option, any later version: see `LICENSE`.
+
+Italian translation and improvements: Giovanni Fasano (Gvf63).
+
 - [Trumbowyg](https://alex-d.github.io/Trumbowyg/) (rich-text editor), MIT
-- [Leaflet](https://leafletjs.com), [MapLibre GL](https://maplibre.org) — loaded from unpkg.com
+- [Leaflet](https://leafletjs.com) (BSD 2-Clause), [MapLibre GL](https://maplibre.org) (BSD 3-Clause) and maplibre-gl-leaflet (ISC) — bundled with the plugin
+- [Roboto](https://github.com/googlefonts/roboto-classic) and [Raleway](https://github.com/impallari/Raleway) fonts, SIL Open Font License 1.1
 - Basemaps: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [OpenFreeMap](https://openfreemap.org), [CARTO](https://carto.com/attributions), [OpenTopoMap](https://opentopomap.org), Esri
 - Place search: [Nominatim](https://nominatim.org)

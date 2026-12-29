@@ -126,6 +126,11 @@
     add: function(L, map) {
       var cfg = window.GeoTagBasemapConfig || { layers: [{ id: 'ofm_liberty', label: 'OpenFreeMap' }], default: 'ofm_liberty' };
 
+      // Images du marqueur : sans ce chemin, Leaflet le déduit du CSS d'un autre plugin (ex. osm_map)
+      if (cfg.iconPath) {
+        L.Icon.Default.imagePath = cfg.iconPath;
+      }
+
       var layers = {};      // libellé → couche (pour le sélecteur)
       var byId = {};
       var order = [];

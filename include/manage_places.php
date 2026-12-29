@@ -28,41 +28,16 @@ geotageditor_admin_tabsheet('places');
 global $template;
 
 // CSS Leaflet
-$template->append('head_elements', '
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
-      crossorigin="" />
-' . geotag_basemaps_vector_css() . '
-');
+$template->append('head_elements', geotag_basemaps_map_css());
 
 // JS Leaflet + isolation
-$template->append('footer_elements', '
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
-        crossorigin=""></script>
-' . geotag_basemaps_vector_scripts() . '
-' . geotag_basemaps_js_config() . '
-<script>
-  // Isoler Leaflet 1.9.4 pour éviter les conflits avec OSM
-  (function() {
-    if (typeof L !== "undefined" && typeof L.noConflict === "function") {
-      var existingL = window.L;
-      window.GeoTagLeaflet = L.noConflict();
-      //console.log("Geo Tag Places: Leaflet 1.9.4 isolé");
-      if (existingL) {
-       // console.log("Geo Tag Places: Leaflet existant préservé v" + (existingL.version || "?"));
-      }
-    } else if (typeof L !== "undefined") {
-      window.GeoTagLeaflet = L;
-      //console.log("Geo Tag Places: Leaflet 1.9.4 chargé");
-    }
-  })();
-</script>
-<script src="' . GEOTAG_PATH . 'js/geotag_basemap.js"></script>
-');
-
-
-
+$map_scripts = '';
+foreach (array_merge(geotag_basemaps_map_scripts(), array('geotag.basemap' => 'js/geotag_basemap.js')) as $file) {
+  $map_scripts .= '<script src="' . GEOTAG_PATH . $file . '?v=' . @filemtime(GEOTAG_PATH . $file) . '"></script>
+';
+}
+$template->append('footer_elements', '<script>' . geotag_basemaps_js_config() . '</script>
+' . $map_scripts);
 
 // Traitement des actions AJAX via $_POST
 if (isset($_POST['action'])) {

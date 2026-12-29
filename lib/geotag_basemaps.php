@@ -120,7 +120,7 @@ function geotag_basemaps_needs_vector($config = null)
 }
 
 /**
- * Balise <script> qui expose la configuration à js/geotag_basemap.js.
+ * Code JavaScript qui expose la configuration à js/geotag_basemap.js.
  */
 function geotag_basemaps_js_config($config = null)
 {
@@ -132,36 +132,40 @@ function geotag_basemaps_js_config($config = null)
   foreach ($config['enabled'] as $id) {
     $layers[] = array('id' => $id, 'label' => $catalog[$id]['label']);
   }
-  $data = array('layers' => $layers, 'default' => $config['default']);
-  return '<script>window.GeoTagBasemapConfig = '
+  $data = array(
+    'layers' => $layers,
+    'default' => $config['default'],
+    'iconPath' => get_root_url() . 'plugins/' . GEOTAG_ID . '/js/vendor/leaflet/images/',
+  );
+  return 'window.GeoTagBasemapConfig = '
     . json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)
-    . ';</script>';
+    . ';';
 }
 
 /**
- * Balises <script> MapLibre GL + plugin Leaflet (seulement si un fond vectoriel est actif).
+ * Scripts de la carte, dans l'ordre de chargement (identifiant => fichier du plugin) : Leaflet, MapLibre GL
+ * et sa passerelle Leaflet si un fond vectoriel est actif, puis l'isolation dans window.GeoTagLeaflet.
  */
-function geotag_basemaps_vector_scripts($config = null)
+function geotag_basemaps_map_scripts($config = null)
 {
-  if (!geotag_basemaps_needs_vector($config)) {
-    return '';
+  $scripts = array('geotag.leaflet' => 'js/vendor/leaflet/leaflet.min.js');
+  if (geotag_basemaps_needs_vector($config)) {
+    $scripts['geotag.maplibre'] = 'js/vendor/maplibre-gl/maplibre-gl.min.js';
+    $scripts['geotag.maplibre-leaflet'] = 'js/vendor/maplibre-gl-leaflet/leaflet-maplibre-gl.min.js';
   }
-  return '
-  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"
-          integrity="sha256-vpYzxNhw4m+zfxz+XFp3GBZnEUAD6hYgeseFDY2ordE="
-          crossorigin=""></script>
-  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"
-          integrity="sha256-WezY0rMnedJPG9Jrh8iJDyfkpueFjZk70X5Nh45tJnc="
-          crossorigin=""></script>';
+  $scripts['geotag.isolate'] = 'js/geotag_leaflet_isolate.js';
+  return $scripts;
 }
 
-function geotag_basemaps_vector_css($config = null)
+/**
+ * Balises <link> des styles de la carte.
+ */
+function geotag_basemaps_map_css($config = null)
 {
-  if (!geotag_basemaps_needs_vector($config)) {
-    return '';
+  $html = '<link rel="stylesheet" href="' . GEOTAG_PATH . 'js/vendor/leaflet/leaflet.min.css">';
+  if (geotag_basemaps_needs_vector($config)) {
+    $html .= '
+  <link rel="stylesheet" href="' . GEOTAG_PATH . 'js/vendor/maplibre-gl/maplibre-gl.min.css">';
   }
-  return '
-  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
-        integrity="sha256-V2sIX92Uh6ZaGSFTKMHghsB85b9toJtmazgG09AI2uk="
-        crossorigin="" />';
+  return $html;
 }

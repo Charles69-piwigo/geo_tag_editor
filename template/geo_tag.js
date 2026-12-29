@@ -107,18 +107,32 @@ async function loadGeotagTranslations() {
 
 
     // ==================== GESTIONNAIRE DU BOUTON ====================
+function buttonImageId($btn) {
+  return String(($btn.data('geotag') || {}).image_id);
+}
+
 $(document).on('click', '#geotag-open-editor', async function(e) {
   e.preventDefault();
   
-  // Désactiver le bouton pendant le chargement
+  // Désactiver le bouton pendant le chargement (html : garde l'icône)
   var $btn = $(this);
-  var originalText = $btn.text();
+
+  // Macadamia (Piwigo 17) : son plein écran change de photo sans recharger la page, les données du
+  // bouton sont alors celles de la photo précédente. On va sur la page de la photo affichée.
+  var activeThumb = document.querySelector('.macadam-picture-container .strip-thumb-item.active');
+  if (activeThumb && activeThumb.dataset.imageId !== buttonImageId($btn)) {
+    sessionStorage.setItem('geotag_open_editor', activeThumb.dataset.imageId);
+    window.location.href = activeThumb.href;
+    return;
+  }
+
+  var originalHtml = $btn.html();
   $btn.prop('disabled', true).text('Chargement...');
   
   var dataAttr = $btn.data('geotag');
   if (!dataAttr) {
     alert('Erreur: Données manquantes');
-    $btn.prop('disabled', false).text(originalText);
+    $btn.prop('disabled', false).html(originalHtml);
     return;
   }
   
@@ -128,7 +142,7 @@ $(document).on('click', '#geotag-open-editor', async function(e) {
   } catch (err) {
     console.error('Erreur parsing JSON:', err);
     alert('Erreur: Données invalides');
-    $btn.prop('disabled', false).text(originalText);
+    $btn.prop('disabled', false).html(originalHtml);
     return;
   }
   
@@ -156,16 +170,23 @@ $(document).on('click', '#geotag-open-editor', async function(e) {
   try {
     await loadGeotagTranslations();
     // Restaurer le bouton
-    $btn.prop('disabled', false).text(originalText);
+    $btn.prop('disabled', false).html(originalHtml);
     // Ouvrir la modale avec les traductions disponibles
     openModal();
   } catch (error) {
     console.error('Erreur lors du chargement:', error);
-    $btn.prop('disabled', false).text(originalText);
+    $btn.prop('disabled', false).html(originalHtml);
     alert('Erreur lors du chargement de l\'éditeur');
   }
 });
     
+    // Suite du changement de page ci-dessus : ouvrir l'éditeur sur la bonne photo
+    var pendingEditor = sessionStorage.getItem('geotag_open_editor');
+    if (pendingEditor) {
+      sessionStorage.removeItem('geotag_open_editor');
+      $('#geotag-open-editor').filter(function() { return buttonImageId($(this)) === pendingEditor; }).trigger('click');
+    }
+
     // ==================== CRÉER LA MODALE ====================
     function openModal() {
       // Supprimer les modales existantes

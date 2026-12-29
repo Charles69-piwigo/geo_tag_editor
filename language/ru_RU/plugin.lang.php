@@ -1,4 +1,5 @@
 <?php
+defined('PHPWG_ROOT_PATH') or die('Hacking attempt!');
 // +-----------------------------------------------------------------------+
 // | Plugin geo_tag_editor - Russian (ru_RU) language file                         |
 // +-----------------------------------------------------------------------+

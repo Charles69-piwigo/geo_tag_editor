@@ -8,8 +8,32 @@ Author: Charles69
 Has Settings: webmaster
 */
 
+/*
+ * Copyright (C) 2025-2026 Charles69
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la GNU General
+ * Public License publiée par la Free Software Foundation, en version 2 ou, à votre choix, toute
+ * version ultérieure. Il est distribué SANS AUCUNE GARANTIE. Texte complet : fichier LICENSE.
+ */
+
 //============= VERSIONS ============================================
 /*
+version 3.0 - 29/12/2026 (regroupe 2.5.1 et 2.5.2)
+    compatible Piwigo 16.5 et 17
+    licence du plugin : GPL version 2 ou ultérieure (fichier LICENSE)
+    garde dans les fichiers de langue
+    Piwigo 17 / thème Macadamia : le bouton Geo Taguer ne réagissait pas, le pied de page de ce thème
+    n'affiche pas « footer_elements ». Les scripts passent par le chargeur du cœur
+    (func_combine_script), affiché par tous les thèmes en 16 comme en 17 ; bouton ajouté avec
+    add_picture_button (une ligne lisible dans le menu de la roue dentée)
+    Macadamia : après un changement de photo en plein écran, Geo Taguer ouvre la photo affichée
+    Leaflet, MapLibre GL et maplibre-gl-leaflet embarqués dans js/vendor (règle PEM : plus de CDN),
+    mêmes versions qu'avant ; les fonds de carte et la recherche de lieux restent en ligne
+    scripts de l'éditeur chargés seulement pour qui peut géotaguer la photo
+    la classe « pwg-icon » faisait dessiner une image du thème derrière l'icône
+    corrigé : l'icône du bouton disparaissait après la première ouverture de l'éditeur
+
 version 2.5 - 18/12/2026 (regroupe 2.4a.1, 2.4a.2, 2.4a.3)
     corrigé : l'enregistrement ou la suppression du GPS effaçait des balises EXIF du fichier
     (objectif : LensModel, LensSpecification, LensSerialNumber ; numéro de série du boîtier...),
@@ -383,33 +407,30 @@ function geo_tag_load_css()
   }
   
   $template->append('head_elements', '
-  <link rel="stylesheet" href="' . GEOTAG_PATH . 'css/geo_tag_button.css">
-  <link rel="stylesheet" href="' . GEOTAG_PATH . 'css/geo_tag_modal.css">
+  <link rel="stylesheet" href="' . GEOTAG_PATH . 'css/geo_tag_button.css?v=' . @filemtime(GEOTAG_PATH . 'css/geo_tag_button.css') . '">
+  <link rel="stylesheet" href="' . GEOTAG_PATH . 'css/geo_tag_modal.css?v=' . @filemtime(GEOTAG_PATH . 'css/geo_tag_modal.css') . '">
   <link rel="stylesheet" href="' . GEOTAG_PATH . 'css/vendor/trumbowyg/trumbowyg.min.css">
   <link rel="stylesheet" href="' . GEOTAG_PATH . 'css/vendor/trumbowyg/trumbowyg.colors.min.css">
   <link rel="stylesheet" href="' . GEOTAG_PATH . 'css/vendor/fonts/roboto.css">
   <link rel="stylesheet" href="' . GEOTAG_PATH . 'css/vendor/fonts/raleway.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
-        crossorigin="" />
-  ' . geotag_basemaps_vector_css() . '
+  ' . geotag_basemaps_map_css() . '
   ');
 }
 
 // ==================== CHARGER SCRIPT ====================
-add_event_handler('loc_end_page_tail', 'geo_tag_load_scripts');
+add_event_handler('loc_begin_page_tail', 'geo_tag_load_scripts');
 function geo_tag_load_scripts()
 {
   global $template, $page, $user;
   
-  if (!isset($page['image_id'])) {
+  // Seulement si le bouton est sur la page (posé par geo_tag_add_button)
+  if (empty($page['geotag_button'])) {
     return;
   }
   
   // Choisir la langue Trumbowyg (fr/de/ru/it disponibles localement, en par défaut sinon)
   $piwigo_lang = isset($user['language']) ? $user['language'] : 'en_UK';
   $trumbowyg_lang = 'en';
-  $trumbowyg_lang_script = '';
   if (strpos($piwigo_lang, 'fr') === 0) {
     $trumbowyg_lang = 'fr';
   } elseif (strpos($piwigo_lang, 'de') === 0) {
@@ -419,59 +440,43 @@ function geo_tag_load_scripts()
   } elseif (strpos($piwigo_lang, 'it') === 0) {
     $trumbowyg_lang = 'it';
   }
+  // Chargeur de scripts du cœur, et pas « footer_elements » : le thème Macadamia (Piwigo 17) ne l'affiche pas.
+  // Trumbowyg : identifiants communs avec face_tag_editor, chargé une seule fois si les deux plugins les
+  // utilisent. Son script principal efface les traductions déjà chargées (issue #2 de face_tag_editor) :
+  // la langue vient après.
+  $scripts = array(
+    'trumbowyg'            => array('jquery', 'js/vendor/trumbowyg/trumbowyg.min.js'),
+    'trumbowyg.fontsize'   => array('trumbowyg', 'js/vendor/trumbowyg/plugins/trumbowyg.fontsize.min.js'),
+    'trumbowyg.fontfamily' => array('trumbowyg', 'js/vendor/trumbowyg/plugins/trumbowyg.fontfamily.min.js'),
+    'trumbowyg.colors'     => array('trumbowyg', 'js/vendor/trumbowyg/plugins/trumbowyg.colors.min.js'),
+  );
   if ($trumbowyg_lang !== 'en') {
-    $trumbowyg_lang_script = '<script src="' . GEOTAG_PATH . 'js/vendor/trumbowyg/langs/' . $trumbowyg_lang . '.min.js"></script>';
+    $scripts['trumbowyg.lang'] = array('trumbowyg', 'js/vendor/trumbowyg/langs/' . $trumbowyg_lang . '.min.js');
   }
 
-  // Éviter le double chargement de la librairie Trumbowyg quand face_tag_editor est aussi actif :
-  // le script core fait une affectation directe (jQuery.trumbowyg = {...}) et non un $.extend,
-  // donc une seconde exécution efface les traductions déjà chargées par l'autre plugin (issue #2
-  // de face_tag_editor). Peu importe l'ordre de chargement, le premier plugin exécuté définit
-  // la constante et le second saute son propre chargement redondant (fichiers strictement
-  // identiques entre les deux plugins).
-  $trumbowyg_shared_scripts = '';
-  if (!defined('TRUMBOWYG_CORE_LOADED')) {
-    define('TRUMBOWYG_CORE_LOADED', true);
-    $trumbowyg_shared_scripts = '
-  <script src="' . GEOTAG_PATH . 'js/vendor/trumbowyg/trumbowyg.min.js"></script>
-  <script src="' . GEOTAG_PATH . 'js/vendor/trumbowyg/plugins/trumbowyg.fontsize.min.js"></script>
-  <script src="' . GEOTAG_PATH . 'js/vendor/trumbowyg/plugins/trumbowyg.fontfamily.min.js"></script>
-  <script src="' . GEOTAG_PATH . 'js/vendor/trumbowyg/plugins/trumbowyg.colors.min.js"></script>';
+  // Leaflet, MapLibre GL si un fond vectoriel est actif, puis isolation : chacun exige le précédent
+  $previous = '';
+  foreach (geotag_basemaps_map_scripts() as $id => $file) {
+    $scripts[$id] = array($previous, $file);
+    $previous = $id;
+  }
+  $scripts['geotag.basemap'] = array($previous, 'js/geotag_basemap.js');
+  $scripts['geotag.editor'] = array(implode(',', array_keys($scripts)), 'template/geo_tag.js');
+
+  foreach ($scripts as $id => $script) {
+    $template->func_combine_script(array(
+      'id'      => $id,
+      'load'    => 'footer',
+      'require' => $script[0],
+      'path'    => 'plugins/' . GEOTAG_ID . '/' . $script[1],
+      'version' => @filemtime(GEOTAG_PATH . $script[1]),
+    ));
   }
 
-  // Charger Leaflet 1.9.4 et l'isoler immédiatement avec noConflict
-  $template->append('footer_elements', '
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
-          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
-          crossorigin=""></script>
-  ' . geotag_basemaps_vector_scripts() . '
-  <script>
-    // Isoler Leaflet 1.9.4 pour éviter les conflits
-    (function() {
-      if (typeof L !== "undefined" && typeof L.noConflict === "function") {
-        var existingL = window.L;
-        window.GeoTagLeaflet = L.noConflict();
-        //console.log("Geo Tag Editor: Leaflet 1.9.4 isolé");
-        if (existingL) {
-          //console.log("Geo Tag Editor: Leaflet existant préservé v" + (existingL.version || "?"));
-        }
-      } else if (typeof L !== "undefined") {
-        window.GeoTagLeaflet = L;
-        //console.log("Geo Tag Editor: Leaflet 1.9.4 chargé");
-      } else {
-        //console.error("Geo Tag Editor: Échec du chargement de Leaflet");
-      }
-    })();
-  </script>
-  <script>
-    window.GeoTagTrumbowygSvgPath = "' . GEOTAG_PATH . 'css/vendor/trumbowyg/icons.svg";
-    window.GeoTagTrumbowygLang = "' . $trumbowyg_lang . '";
-  </script>
-  ' . $trumbowyg_shared_scripts . '
-  ' . $trumbowyg_lang_script . '
+  $template->block_footer_script(array(), '
+  window.GeoTagTrumbowygSvgPath = "' . GEOTAG_PATH . 'css/vendor/trumbowyg/icons.svg";
+  window.GeoTagTrumbowygLang = "' . $trumbowyg_lang . '";
   ' . geotag_basemaps_js_config() . '
-  <script src="' . GEOTAG_PATH . 'js/geotag_basemap.js"></script>
-  <script src="' . GEOTAG_PATH . 'template/geo_tag.js?v=' . @filemtime(GEOTAG_PATH . 'template/geo_tag.js') . '"></script>
   ');
 }
 
@@ -598,7 +603,7 @@ WHERE id = ' . intval($image_id);
        class="pwg-state-default pwg-button" 
        title="' . $geo_title . '" 
        rel="nofollow">
-      <span class="pwg-icon">' . get_geo_tag_icon_svg() . '</span>
+      <span class="geotag-icon">' . get_geo_tag_icon_svg() . '</span>
       <span class="pwg-button-text">' . $geo_text . '</span>
     </a>';
 
@@ -614,7 +619,8 @@ WHERE id = ' . intval($image_id);
       </a>';
   }
   
-  $template->concat('PLUGIN_PICTURE_ACTIONS', $button_html);
+  $template->add_picture_button($button_html);
+  $page['geotag_button'] = true;
 }
 
 // ==================== WEB SERVICES ====================
